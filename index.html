@@ -1,0 +1,1680 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>建筑与房地产财税服务平台 | 业财法税融合·土增税清算·大建安EPC筹划·平台合伙人</title>
+    <style>
+        :root {
+            --primary: #1a3c5e;
+            --primary-light: #1e5a8b;
+            --accent: #d4a843;
+            --accent-light: #e8c565;
+            --bg: #f7f4ed;
+            --bg-white: #ffffff;
+            --text: #2c2c2c;
+            --text-light: #5a5a5a;
+            --border: #d9d0bc;
+            --red: #b5343a;
+            --red-light: #fef5f5;
+            --red-dark: #8a1f1f;
+            --green: #2d7045;
+            --green-light: #edf7f0;
+            --blue-light: #e8f2fa;
+            --orange-light: #fef8f0;
+            --shadow: 0 2px 12px rgba(0, 0, 0, 0.07);
+            --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.1);
+            --radius: 10px;
+            --radius-sm: 6px;
+            --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+            scroll-behavior: smooth;
+        }
+
+        .top-bar {
+            background: #0f2b44;
+            color: rgba(255, 255, 255, 0.8);
+            padding: 6px 28px;
+            font-size: 0.78rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            letter-spacing: 0.5px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .top-bar a {
+            color: var(--accent-light);
+            text-decoration: none;
+            margin-left: 16px;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+        .top-bar a:hover {
+            color: #fff;
+        }
+        .top-bar .badge-new {
+            display: inline-block;
+            background: #e85d3a;
+            color: #fff;
+            font-size: 0.7rem;
+            padding: 2px 8px;
+            border-radius: 10px;
+            margin-left: 4px;
+            animation: pulse-badge 2s infinite;
+        }
+        @keyframes pulse-badge {
+            0%,
+            100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.6;
+            }
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, #0f2b44 100%);
+            color: #fff;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+        }
+        .header-inner {
+            max-width: 1320px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 28px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .logo-icon {
+            width: 46px;
+            height: 46px;
+            background: var(--accent);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--primary);
+            flex-shrink: 0;
+        }
+        .logo-text h1 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            line-height: 1.3;
+        }
+        .logo-text span {
+            font-size: 0.76rem;
+            font-weight: 400;
+            opacity: 0.85;
+            letter-spacing: 1px;
+        }
+        .header-nav {
+            display: flex;
+            gap: 4px;
+            flex-wrap: wrap;
+        }
+        .header-nav a {
+            color: rgba(255, 255, 255, 0.85);
+            text-decoration: none;
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 0.88rem;
+            transition: var(--transition);
+            white-space: nowrap;
+            letter-spacing: 0.5px;
+        }
+        .header-nav a:hover,
+        .header-nav a.active {
+            background: rgba(255, 255, 255, 0.13);
+            color: #fff;
+        }
+        .header-nav a.active {
+            background: var(--accent);
+            color: var(--primary);
+            font-weight: 600;
+        }
+        .header-nav a.nav-highlight {
+            background: #e85d3a;
+            color: #fff;
+            font-weight: 700;
+            animation: nav-pulse 2.5s infinite;
+        }
+        @keyframes nav-pulse {
+            0%,
+            100% {
+                background: #e85d3a;
+            }
+            50% {
+                background: #c94a2a;
+            }
+        }
+        .header-nav a.nav-highlight:hover {
+            background: #d44a28;
+            color: #fff;
+        }
+
+        .hero {
+            background: linear-gradient(160deg, #f8f5ed 0%, #e8dfcc 40%, #d5c9a8 100%);
+            padding: 50px 28px 55px;
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+        }
+        .hero-badge {
+            display: inline-block;
+            background: var(--primary);
+            color: #fff;
+            padding: 6px 18px;
+            border-radius: 20px;
+            font-size: 0.82rem;
+            letter-spacing: 1.5px;
+            margin-bottom: 18px;
+        }
+        .hero h2 {
+            font-size: 2.4rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+            line-height: 1.3;
+        }
+        .hero .subtitle {
+            font-size: 1.1rem;
+            color: #4a4a4a;
+            max-width: 750px;
+            margin: 0 auto 20px;
+        }
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 36px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+        .hero-stat {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.6);
+            padding: 14px 22px;
+            border-radius: 10px;
+            min-width: 110px;
+        }
+        .hero-stat .num {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary);
+            letter-spacing: 1px;
+        }
+        .hero-stat .label {
+            font-size: 0.82rem;
+            color: #666;
+        }
+
+        .cta-row {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+        .cta-btn {
+            padding: 12px 28px;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: var(--transition);
+            letter-spacing: 0.5px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: none;
+        }
+        .cta-btn.primary {
+            background: var(--primary);
+            color: #fff;
+            box-shadow: 0 4px 16px rgba(26, 60, 94, 0.3);
+        }
+        .cta-btn.primary:hover {
+            background: #0f2b44;
+            transform: translateY(-2px);
+        }
+        .cta-btn.gold {
+            background: var(--accent);
+            color: var(--primary);
+            box-shadow: 0 4px 16px rgba(180, 150, 50, 0.3);
+        }
+        .cta-btn.gold:hover {
+            background: #c99a30;
+            transform: translateY(-2px);
+        }
+        .cta-btn.outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+        .cta-btn.outline:hover {
+            background: var(--primary);
+            color: #fff;
+        }
+        .cta-btn.partner-btn {
+            background: #e85d3a;
+            color: #fff;
+            box-shadow: 0 4px 20px rgba(200, 60, 30, 0.35);
+            animation: btn-glow 2s infinite;
+            font-size: 1rem;
+            padding: 14px 32px;
+        }
+        @keyframes btn-glow {
+            0%,
+            100% {
+                box-shadow: 0 4px 20px rgba(200, 60, 30, 0.35);
+            }
+            50% {
+                box-shadow: 0 4px 36px rgba(220, 70, 35, 0.6);
+            }
+        }
+        .cta-btn.partner-btn:hover {
+            background: #c94a2a;
+            transform: translateY(-3px);
+        }
+
+        .main-container {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 32px 24px 60px;
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 28px;
+        }
+        @media (max-width: 1024px) {
+            .main-container {
+                grid-template-columns: 1fr;
+            }
+            .hero h2 {
+                font-size: 1.7rem;
+            }
+            .header-nav {
+                display: none;
+            }
+        }
+        @media (max-width: 768px) {
+            .hero-stats {
+                gap: 12px;
+            }
+            .hero-stat .num {
+                font-size: 1.3rem;
+            }
+            .hero-stat {
+                padding: 10px 14px;
+                min-width: 80px;
+            }
+            .modal-dialog {
+                padding: 20px;
+            }
+            .modal-dialog .qr-image {
+                width: 180px;
+                height: 180px;
+            }
+            .partner-highlight .price {
+                font-size: 2rem;
+            }
+        }
+
+        .content-area {
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+
+        .card {
+            background: var(--bg-white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            overflow: hidden;
+            transition: var(--transition);
+        }
+        .card:hover {
+            box-shadow: var(--shadow-lg);
+        }
+        .card-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #fdfcf8;
+        }
+        .card-header .icon-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+        .icon-blue {
+            background: var(--blue-light);
+            color: var(--primary-light);
+        }
+        .icon-gold {
+            background: #fdf3d6;
+            color: #b8941f;
+        }
+        .icon-green {
+            background: var(--green-light);
+            color: var(--green);
+        }
+        .icon-red {
+            background: var(--red-light);
+            color: var(--red);
+        }
+        .icon-orange {
+            background: var(--orange-light);
+            color: #c0762a;
+        }
+        .card-header h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: 0.5px;
+        }
+        .card-body {
+            padding: 22px 24px;
+        }
+        .card-body p {
+            margin-bottom: 12px;
+            color: var(--text-light);
+        }
+        .card-body p:last-child {
+            margin-bottom: 0;
+        }
+
+        .tag-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 14px 0;
+        }
+        .tag {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+        .tag-blue {
+            background: #e4eef8;
+            color: #1a5c8a;
+        }
+        .tag-gold {
+            background: #fef5e0;
+            color: #8a6d1b;
+        }
+        .tag-green {
+            background: #dff0e3;
+            color: #1f5a2e;
+        }
+        .tag-red {
+            background: #fde8e8;
+            color: #8a1f1f;
+        }
+        .tag-orange {
+            background: #fef3e5;
+            color: #9b5518;
+        }
+        .tag-purple {
+            background: #f3e8f8;
+            color: #5c1a8a;
+        }
+
+        .info-box {
+            padding: 16px 18px;
+            border-radius: var(--radius-sm);
+            margin: 14px 0;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+        .info-box.warn {
+            background: #fffdf5;
+            border-left: 4px solid #e0b830;
+            color: #5c4a0f;
+        }
+        .info-box.tip {
+            background: #f4faf6;
+            border-left: 4px solid #3d8b55;
+            color: #1a3d24;
+        }
+        .info-box.alert {
+            background: #fef6f6;
+            border-left: 4px solid #c0392b;
+            color: #5c1a1a;
+        }
+        .info-box.info {
+            background: #f5f7fb;
+            border-left: 4px solid #2a6cbf;
+            color: #1a3152;
+        }
+        .info-box strong {
+            display: block;
+            margin-bottom: 4px;
+            font-weight: 700;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            margin: 14px 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.88rem;
+        }
+        table th,
+        table td {
+            padding: 10px 14px;
+            text-align: left;
+            border-bottom: 1px solid #e8e2d3;
+        }
+        table th {
+            background: #f9f6ef;
+            color: var(--primary);
+            font-weight: 700;
+            white-space: nowrap;
+            font-size: 0.82rem;
+            letter-spacing: 0.5px;
+        }
+        table tbody tr:hover {
+            background: #fdfcf7;
+        }
+        .highlight-row {
+            background: #fffef8 !important;
+            font-weight: 600;
+        }
+        .num-highlight {
+            font-weight: 800;
+            color: var(--red);
+        }
+        .num-green {
+            font-weight: 800;
+            color: var(--green);
+        }
+
+        .flow-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            margin: 14px 0;
+            justify-content: center;
+        }
+        .flow-step {
+            background: var(--primary);
+            color: #fff;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-align: center;
+            min-width: 80px;
+            letter-spacing: 0.5px;
+        }
+        .flow-arrow {
+            font-size: 1.3rem;
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+        .sidebar-card {
+            background: var(--bg-white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            padding: 20px;
+        }
+        .sidebar-card h4 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--accent);
+            display: inline-block;
+        }
+        .sidebar-card ul {
+            list-style: none;
+            padding: 0;
+        }
+        .sidebar-card ul li {
+            padding: 8px 0;
+            border-bottom: 1px dotted #e0d9c5;
+            font-size: 0.87rem;
+            color: var(--text-light);
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            transition: var(--transition);
+        }
+        .sidebar-card ul li::before {
+            content: "▸";
+            color: var(--accent);
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        .sidebar-card ul li:last-child {
+            border-bottom: none;
+        }
+        .sidebar-card ul li a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        .sidebar-card ul li a:hover {
+            color: var(--primary-light);
+            text-decoration: underline;
+        }
+
+        .accordion-item {
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            margin-bottom: 10px;
+            overflow: hidden;
+            background: #fff;
+        }
+        .accordion-btn {
+            width: 100%;
+            text-align: left;
+            padding: 14px 18px;
+            background: #fdfcf8;
+            border: none;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--primary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            letter-spacing: 0.5px;
+            transition: var(--transition);
+        }
+        .accordion-btn:hover {
+            background: #f8f4ea;
+        }
+        .accordion-btn .arrow {
+            transition: var(--transition);
+            font-size: 0.8rem;
+            color: var(--accent);
+        }
+        .accordion-btn.open .arrow {
+            transform: rotate(180deg);
+        }
+        .accordion-panel {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+        .accordion-panel-inner {
+            padding: 16px 18px;
+            font-size: 0.9rem;
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+        .accordion-panel-inner ul {
+            margin-left: 1.5rem;
+            color: var(--text-light);
+        }
+        .accordion-panel-inner ul li {
+            margin-bottom: 4px;
+        }
+
+        /* 平台合伙人高亮卡片 */
+        .partner-highlight {
+            background: linear-gradient(135deg, #fef9e7, #fdf3d6);
+            border: 3px solid var(--accent);
+            border-radius: var(--radius);
+            padding: 32px 28px;
+            text-align: center;
+            box-shadow: 0 6px 28px rgba(180, 150, 50, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        .partner-highlight::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 120px;
+            height: 120px;
+            background: rgba(212, 168, 67, 0.12);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        .partner-highlight::after {
+            content: '';
+            position: absolute;
+            bottom: -30px;
+            left: -30px;
+            width: 90px;
+            height: 90px;
+            background: rgba(212, 168, 67, 0.08);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        .partner-highlight h3 {
+            color: #5c4a0f;
+            font-size: 1.4rem;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+            position: relative;
+            z-index: 1;
+        }
+        .partner-highlight .partner-subtitle {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 16px;
+            position: relative;
+            z-index: 1;
+        }
+        .partner-highlight .price {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: var(--red);
+            position: relative;
+            z-index: 1;
+        }
+        .partner-highlight .price span {
+            font-size: 1rem;
+            color: #666;
+            font-weight: 400;
+        }
+        .partner-highlight .gift-list {
+            text-align: left;
+            max-width: 480px;
+            margin: 16px auto;
+            font-size: 0.9rem;
+            color: #4a4a4a;
+            line-height: 1.9;
+            position: relative;
+            z-index: 1;
+        }
+        .partner-highlight .gift-list p {
+            margin: 4px 0;
+            padding-left: 8px;
+        }
+        .btn-partner {
+            display: inline-block;
+            background: #e85d3a;
+            color: #fff;
+            padding: 15px 38px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 1.05rem;
+            text-decoration: none;
+            margin-top: 14px;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+            letter-spacing: 1px;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 6px 22px rgba(200, 60, 30, 0.35);
+        }
+        .btn-partner:hover {
+            background: #c94a2a;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(200, 60, 30, 0.45);
+        }
+
+        /* Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 200;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-overlay.active {
+            display: flex;
+        }
+        .modal-dialog {
+            background: #fff;
+            border-radius: 16px;
+            padding: 30px;
+            max-width: 440px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+        .modal-dialog .close-btn {
+            position: absolute;
+            top: 12px;
+            right: 16px;
+            font-size: 24px;
+            cursor: pointer;
+            color: #999;
+            background: none;
+            border: none;
+            transition: var(--transition);
+        }
+        .modal-dialog .close-btn:hover {
+            color: #333;
+        }
+        .modal-dialog h3 {
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+        .modal-dialog .price {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--red);
+            margin: 10px 0;
+        }
+        .modal-dialog .qr-container {
+            margin: 16px auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .modal-dialog .qr-image {
+            width: 220px;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+            border: 2px solid #e8e8e8;
+        }
+        .modal-dialog .qr-caption {
+            margin-top: 10px;
+            font-size: 0.85rem;
+            color: #666;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            justify-content: center;
+        }
+        .modal-dialog .qr-caption .wechat-icon {
+            color: #07c160;
+            font-size: 1.1rem;
+        }
+        .modal-dialog .qr-fallback {
+            display: none;
+            width: 220px;
+            height: 220px;
+            margin: 0 auto;
+            background: #f5f5f5;
+            border-radius: 12px;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 8px;
+            font-size: 0.85rem;
+            color: #888;
+            border: 2px dashed #ddd;
+        }
+        .modal-dialog .pay-note {
+            font-size: 0.82rem;
+            color: #999;
+            margin-top: 10px;
+            line-height: 1.5;
+        }
+        .modal-dialog .partner-benefits {
+            text-align: left;
+            background: #fef9e7;
+            border-radius: 10px;
+            padding: 14px 18px;
+            margin: 10px 0;
+            font-size: 0.85rem;
+            color: #5c4a0f;
+            line-height: 1.8;
+        }
+
+        .footer {
+            background: var(--primary);
+            color: rgba(255, 255, 255, 0.75);
+            text-align: center;
+            padding: 28px 20px;
+            font-size: 0.82rem;
+            letter-spacing: 0.5px;
+        }
+        .footer strong {
+            color: #fff;
+        }
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+        .footer-links a {
+            color: var(--accent-light);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        .footer-links a:hover {
+            color: #fff;
+            text-decoration: underline;
+        }
+
+        .contact-float {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 150;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .contact-float .float-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+            transition: var(--transition);
+            font-size: 20px;
+            border: none;
+            color: #fff;
+            position: relative;
+        }
+        .float-btn.wechat {
+            background: #07c160;
+        }
+        .float-btn.phone {
+            background: var(--primary-light);
+        }
+        .float-btn.partner-float {
+            background: #e85d3a;
+            font-size: 18px;
+            animation: float-pulse 2s infinite;
+        }
+        @keyframes float-pulse {
+            0%,
+            100% {
+                box-shadow: 0 4px 16px rgba(200, 60, 30, 0.3);
+            }
+            50% {
+                box-shadow: 0 4px 28px rgba(220, 70, 35, 0.55);
+            }
+        }
+        .float-btn:hover {
+            transform: scale(1.1);
+        }
+        .contact-tooltip {
+            position: absolute;
+            right: 60px;
+            background: #333;
+            color: #fff;
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            white-space: nowrap;
+            pointer-events: none;
+            opacity: 0;
+            transition: var(--transition);
+        }
+        .float-btn:hover+.contact-tooltip {
+            opacity: 1;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .search-box input {
+            flex: 1;
+            padding: 10px 14px;
+            border-radius: 20px;
+            border: 2px solid var(--border);
+            font-size: 0.9rem;
+            outline: none;
+            transition: var(--transition);
+        }
+        .search-box input:focus {
+            border-color: var(--accent);
+        }
+        .search-box button {
+            padding: 10px 18px;
+            border-radius: 20px;
+            border: none;
+            background: var(--primary);
+            color: #fff;
+            cursor: pointer;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            transition: var(--transition);
+        }
+        .search-box button:hover {
+            background: var(--primary-light);
+        }
+
+        .link-card {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            margin-bottom: 8px;
+            transition: var(--transition);
+            background: #fdfcf8;
+            text-decoration: none;
+            color: var(--text);
+            cursor: pointer;
+        }
+        .link-card:hover {
+            background: #f8f4ea;
+            border-color: var(--accent);
+            box-shadow: var(--shadow);
+        }
+        .link-card .link-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+        .link-card .link-info h5 {
+            font-size: 0.9rem;
+            color: var(--primary);
+            margin: 0;
+        }
+        .link-card .link-info span {
+            font-size: 0.78rem;
+            color: #888;
+        }
+        .link-card.partner-link {
+            background: #fffdf5;
+            border: 2px dashed var(--accent);
+        }
+        .link-card.partner-link:hover {
+            background: #fef9e7;
+            border-color: #c99a30;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <span>📐 服务建筑企业 & 房地产开发企业 | 财税合规一站式平台 | 客服微信：孔小姐 18688273268</span>
+        <span>
+            <a href="#golden-tax">金税四期</a>
+            <a href="#dajianan">大建安EPC</a>
+            <a href="#land-vat">土增税清算</a>
+            <a href="#partner-section">🤝 平台合伙人<span class="badge-new">热招</span></a>
+            <a href="#" onclick="openPaymentModal('建筑企业财税筹划方案')">📥 获取方案</a>
+        </span>
+    </div>
+
+    <header class="header">
+        <div class="header-inner">
+            <div class="logo-area">
+                <div class="logo-icon">🏗️</div>
+                <div class="logo-text">
+                    <h1>业财法税融合 · 宇洪大建安</h1>
+                    <span>建筑·房地产 财税合规实战平台 | 数字化财税合规专家</span>
+                </div>
+            </div>
+            <nav class="header-nav">
+                <a href="#overview" class="active">总览</a>
+                <a href="#golden-tax">金税四期</a>
+                <a href="#platform-intro">平台介绍</a>
+                <a href="#contract">合同控税</a>
+                <a href="#dajianan">大建安EPC</a>
+                <a href="#land-vat">土增税清算</a>
+                <a href="#partner-section" class="nav-highlight">🤝 平台合伙人</a>
+                <a href="#due-diligence">工程尽调</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-badge">📐 工程建筑 · 房地产开发 · 财税合规 · 平台合伙人</div>
+        <h2>业财法税融合 · 金税四期风控实战平台</h2>
+        <p class="subtitle">国内首个聚焦建筑业"业财法税"融合的数字化实践平台，由<strong>江西太平洋宇洪建设</strong>（宜春建筑龙头NO.1）联袂<strong>广联达、中瑞大建安税务师事务所、豫章律师事务所</strong>共同打造。<br>从"业财融合"到"业财法税融合"，构建业务、财务、法务、税务四位一体的系统化风险管控模式。</p>
+        <div class="hero-stats">
+            <div class="hero-stat"><div class="num">8</div><div class="label">大建安EPC操作模式</div></div>
+            <div class="hero-stat"><div class="num">4</div><div class="label">流一致管控</div></div>
+            <div class="hero-stat"><div class="num">9</div><div class="label">金四重点查处企业类型</div></div>
+            <div class="hero-stat"><div class="num">≥15%</div><div class="label">综合利润率提升</div></div>
+        </div>
+        <div class="cta-row">
+            <button class="cta-btn primary" onclick="openPaymentModal('建筑企业财税筹划方案')">🏗️ 获取建筑财税方案 · ¥99</button>
+            <button class="cta-btn gold" onclick="openPaymentModal('土增税清算优化方案')">🏠 获取土增税方案 · ¥99</button>
+            <button class="cta-btn partner-btn" onclick="openPartnerModal()">🤝 加入平台合伙人 · ¥5,000/年</button>
+            <a href="#contact-section" class="cta-btn outline">📞 联系客服咨询</a>
+        </div>
+    </section>
+
+    <div class="main-container">
+        <div class="content-area" id="overview">
+
+            <!-- 金税四期 -->
+            <div class="card" id="golden-tax">
+                <div class="card-header"><div class="icon-circle icon-red">🔍</div><h3>金税四期：大数据税收征管与风险识别</h3></div>
+                <div class="card-body">
+                    <p><strong>核心特征：</strong>金税四期实现<strong>银税互联、全业务全流程全数据全国联网</strong>，为纳税人画像，形成税收信用全方位扫描。</p>
+                    <div class="info-box alert">
+                        <strong>⚠️ 金税四期重点查处9类企业</strong>
+                        ①虚假开户企业 ②空壳企业 ③个税与社保费欠缴企业 ④库存账实不符的企业 ⑤收入与成本严重不匹配的企业 ⑥虚开发票的企业 ⑦纳税申报异常的企业 ⑧税负率异常的企业（浮动超20%） ⑨常年亏损却"长亏不倒"的企业
+                    </div>
+                    <div class="tag-row">
+                        <span class="tag tag-red">银税互动·5万元以上监控</span>
+                        <span class="tag tag-orange">发票超标准须提供合同</span>
+                        <span class="tag tag-purple">CRS国际税务信息交换</span>
+                        <span class="tag tag-blue">POS机收入必须入账</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 业财法税融合 -->
+            <div class="card">
+                <div class="card-header"><div class="icon-circle icon-blue">💡</div><h3>一、"业财法税融合"思想体系</h3></div>
+                <div class="card-body">
+                    <p><strong>核心定义：</strong>有机融合<strong>业务、财务、法务、税务</strong>四大活动，实现企业价值最大化的管理协同行为。该机制已上升为国家战略。</p>
+                    <div class="flow-row">
+                        <div class="flow-step">🏢 业务</div><div class="flow-arrow">⟷</div><div class="flow-step">📊 财务</div><div class="flow-arrow">⟷</div><div class="flow-step">⚖️ 法务</div><div class="flow-arrow">⟷</div><div class="flow-step">📋 税务</div>
+                    </div>
+                    <div class="info-box tip">
+                        <strong>🌟 三大突破</strong>
+                        ①信息共享：依托大智移云物、区块链等技术；②法律渗透：商业模型、票据、记账完全合规；③管理流程：产业链、价值链、税收链形成完整证据链。
+                    </div>
+                </div>
+            </div>
+
+            <!-- 宇洪大建安平台介绍 -->
+            <div class="card" id="platform-intro">
+                <div class="card-header"><div class="icon-circle icon-blue">🏛️</div><h3>平台简介：什么是宇洪大建安？</h3></div>
+                <div class="card-body">
+                    <p><strong>宇洪大建安</strong>是一套以"业财法税融合"理论为顶层设计，在房地产/建安行业实践落地的<strong>数字化财税合规体系</strong>。平台以业务生态为基础，在法的框架下，用大建安工程承包的新思维，解决房地产/建安等项目的财税问题。</p>
+                    <div class="tag-row">
+                        <span class="tag tag-blue">双一级资质 · 实缴3.5亿</span>
+                        <span class="tag tag-gold">年纳税超3亿 · 宜春龙头</span>
+                        <span class="tag tag-green">100+跨学科专家</span>
+                        <span class="tag tag-red">独创八大承包模式</span>
+                    </div>
+                    <div class="info-box tip">
+                        <strong>🌟 核心公式</strong>
+                        财税合规 = 真实业务 + 证据链 + 合理解释。平台通过数字化工地与数字化财税，将建安项目放在阳光下，让真实业务真实再现。
+                    </div>
+                </div>
+            </div>
+
+            <!-- 大数据财税思维 -->
+            <div class="card">
+                <div class="card-header"><div class="icon-circle icon-orange">📊</div><h3>二、大数据财税思维与数字经济税收筹划</h3></div>
+                <div class="card-body">
+                    <p><strong>思维模式变革：</strong>从样本思维→总体思维；从精确思维→容错思维；从因果思维→相关思维。建立<strong>以结果导向的大系统思维模式</strong>。</p>
+                    <div class="tag-row">
+                        <span class="tag tag-purple">双资质互认：设计⇄施工</span><span class="tag tag-blue">电商经济</span><span class="tag tag-green">共享经济</span><span class="tag tag-orange">平台经济</span><span class="tag tag-red">大建安EPC八大模式</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 合同控税 -->
+            <div class="card" id="contract">
+                <div class="card-header"><div class="icon-circle icon-gold">📝</div><h3>三、合同控税三大原理 & 实战策略</h3></div>
+                <div class="card-body">
+                    <div class="accordion-item">
+                        <button class="accordion-btn">原理一：合同决定税收——合同决定业务流程，业务流程决定税收 <span class="arrow">▼</span></button>
+                        <div class="accordion-panel"><div class="accordion-panel-inner"><p>合同是业务活动的先导。控制税负的源头在于<strong>合同签订环节</strong>。</p></div></div>
+                    </div>
+                    <div class="accordion-item">
+                        <button class="accordion-btn">原理二：合同与账务处理相匹配 <span class="arrow">▼</span></button>
+                        <div class="accordion-panel"><div class="accordion-panel-inner"><p>合同在前，账务在后。不匹配则要么做假账，要么做错账。</p></div></div>
+                    </div>
+                    <div class="accordion-item">
+                        <button class="accordion-btn">原理三：合同与税务处理相匹配——巧签合同实现减税 <span class="arrow">▼</span></button>
+                        <div class="accordion-panel"><div class="accordion-panel-inner"><p>通过合同分拆、合理定价、用足优惠，合法合规降低税负。</p></div></div>
+                    </div>
+                    <div class="tag-row">
+                        <span class="tag tag-blue">合同分拆节税</span><span class="tag tag-gold">违约金发票处理</span><span class="tag tag-green">价格含税约定</span><span class="tag tag-red">票据贴息优化</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 大建安EPC -->
+            <div class="card" id="dajianan">
+                <div class="card-header"><div class="icon-circle icon-green">🏗️</div><h3>四、大建安EPC财税筹划平台 · 8大操作模式</h3></div>
+                <div class="card-body">
+                    <div class="table-wrap">
+                        <table>
+                            <thead><tr><th>序号</th><th>操作模式</th><th>核心要点</th></tr></thead>
+                            <tbody>
+                                <tr><td>1</td><td>EPC总承包+融资+托管+营销</td><td>一站式综合承包</td></tr>
+                                <tr><td>2</td><td>工程建筑总承包</td><td>含质保金税务处理</td></tr>
+                                <tr><td>3</td><td>联合体承包模式</td><td>设计+施工企业联合</td></tr>
+                                <tr><td>4</td><td>建设工程分包</td><td>差额计税与异地预缴</td></tr>
+                                <tr><td>5</td><td>工程承揽模式</td><td>灵活适用低税率</td></tr>
+                                <tr><td>6</td><td>主体劳务+工程承揽组合</td><td>规避违法分包</td></tr>
+                                <tr><td>7</td><td>专业施工班组模式</td><td>合法开票防虚开</td></tr>
+                                <tr><td>8</td><td>委托代征税合作模式</td><td>税收洼地集中缴纳</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 核心解决方案 -->
+            <div class="card" id="core-solution">
+                <div class="card-header"><div class="icon-circle icon-green">⚙️</div><h3>五、核心解决方案：建筑企业 & 房地产财税合规</h3></div>
+                <div class="card-body">
+                    <div class="accordion-item">
+                        <button class="accordion-btn">🏗️ 建筑企业数字化财税合规 <span class="arrow">▼</span></button>
+                        <div class="accordion-panel"><div class="accordion-panel-inner">
+                                <p><strong>三级模块：</strong></p>
+                                <ul>
+                                    <li><strong>进项成本优化：</strong>主材+专业作业班组模式，合法获取成本票。</li>
+                                    <li><strong>企业所得税核定：</strong>利用江西总部经济政策，应税所得率核定至10%。</li>
+                                    <li><strong>个人承包经营所得处理：</strong>0.6%预警管理核定、内部承包分红等合规路径。</li>
+                                </ul>
+                        </div></div>
+                    </div>
+                    <div class="accordion-item">
+                        <button class="accordion-btn">🏠 房地产大建安财税筹划 <span class="arrow">▼</span></button>
+                        <div class="accordion-panel"><div class="accordion-panel-inner">
+                                <p><strong>三级模块：</strong></p>
+                                <ul>
+                                    <li><strong>大建安EPC总承包模式：</strong>设计+施工+垫资+托管咨询+销售广告。</li>
+                                    <li><strong>土增税清算优化：</strong>定额计价、签证、垫资上浮，降低增值率。</li>
+                                    <li><strong>联合体配套服务：</strong>已开工项目可补充协议组成联合体。</li>
+                                </ul>
+                        </div></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 土增税清算 -->
+            <div class="card" id="land-vat">
+                <div class="card-header"><div class="icon-circle icon-red">🏠</div><h3>六、房地产项目土地增值税清算实务</h3></div>
+                <div class="card-body">
+                    <div class="table-wrap">
+                        <table>
+                            <thead><tr><th>情形</th><th>清算条件</th><th>办理时限</th></tr></thead>
+                            <tbody>
+                                <tr><td><strong>应清算</strong></td><td>全部竣工完成销售/整体转让/直接转让土地使用权</td><td><strong>90日内</strong></td></tr>
+                                <tr><td><strong>可清算</strong></td><td>已售面积≥85%/预售许可证满3年/申请注销</td><td><strong>90日内</strong></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="tag-row">
+                        <span class="tag tag-red">①土地使用权支付金额</span><span class="tag tag-blue">②房地产开发成本</span><span class="tag tag-green">③房地产开发费用</span><span class="tag tag-gold">④转让相关税金</span><span class="tag tag-red">⑤加计扣除20%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 土增税方案案例 -->
+            <div class="card" id="vat-solution">
+                <div class="card-header"><div class="icon-circle icon-gold">📋</div><h3>七、土增税清算方案实操 — 龙腾华府项目案例</h3></div>
+                <div class="card-body">
+                    <p><strong>项目背景：</strong>龙腾华府项目，总建筑面积约17万㎡，含住宅、商业、地下室。以下为土增税清算核心数据及筹划方案。</p>
+                    <div class="info-box warn">
+                        <strong>🔒 完整方案需付费获取（99元）</strong> 包含详细的分摊方案、成本优化策略及税务申报指导。扫码支付后联系客服获取。
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead><tr><th>项目</th><th>金额（元）</th><th>备注</th></tr></thead>
+                            <tbody>
+                                <tr><td><strong>一、销售收入</strong></td><td class="num-highlight">590,816,509.54</td><td>含普通住宅449,502,472.84元</td></tr>
+                                <tr><td><strong>二、扣除项目合计</strong></td><td>523,356,954.22</td><td></td></tr>
+                                <tr><td>1. 取得土地使用权支付金额</td><td>0</td><td>已计入开发成本</td></tr>
+                                <tr><td>2. 房地产开发成本</td><td>400,459,641.06</td><td>含土地征用、前期工程、建安等</td></tr>
+                                <tr><td>3. 房地产开发费用</td><td>40,045,964.11</td><td>按10%计算扣除</td></tr>
+                                <tr><td>4. 转让相关税金</td><td>2,759,420.84</td><td>城建税及附加</td></tr>
+                                <tr><td>5. 加计扣除20%</td><td>80,091,928.21</td><td></td></tr>
+                                <tr class="highlight-row"><td><strong>三、增值额</strong></td><td class="num-green">67,459,555.32</td><td></td></tr>
+                                <tr><td><strong>四、应交土增税</strong></td><td class="num-highlight">3,892,458.04</td><td>普通住宅0元，其他类型约389万</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="cta-row" style="margin-top:16px;">
+                        <button class="cta-btn gold" onclick="openPaymentModal('土增税清算优化方案')">📥 获取完整土增税方案 · ¥99</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 实战案例：江西萍乡 -->
+            <div class="card" id="cases-pingxiang">
+                <div class="card-header"><div class="icon-circle icon-red">📋</div><h3>八、实战案例：江西萍乡某项目合规方案</h3></div>
+                <div class="card-body">
+                    <p><strong>项目背景：</strong>销售面积约5万㎡，售价约7000元/㎡，销售收入约3.5亿元。原方案分配到个人利润约<strong>9000万元</strong>。</p>
+                    <div class="table-wrap">
+                        <table>
+                            <thead><tr><th>方案</th><th>核心措施</th><th>分配到个人利润</th></tr></thead>
+                            <tbody>
+                                <tr><td>原方案</td><td>常规模式</td><td>约9000万元</td></tr>
+                                <tr><td>方案1</td><td>土地价款优化+财政奖返</td><td>约1.08亿元</td></tr>
+                                <tr><td>方案2</td><td>大建安EPC（垫资上浮13%+托管咨询10%）</td><td>约1.68亿元</td></tr>
+                                <tr class="highlight-row"><td><strong>方案3（推荐）</strong></td><td><strong>大建安EPC + 精装修1500元/㎡</strong></td><td><strong>约1.69亿元（↑87%）</strong></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p style="font-size:0.9rem;color:var(--text-light);">* 完整案例数据及详细测算请联系客服获取。</p>
+                </div>
+            </div>
+
+            <!-- 为什么选择宇洪大建安 -->
+            <div class="card" id="why-choose">
+                <div class="card-header"><div class="icon-circle icon-gold">⭐</div><h3>九、为什么选择宇洪大建安？核心竞争力</h3></div>
+                <div class="card-body">
+                    <div class="tag-row">
+                        <span class="tag tag-gold">🏛️ 政府背书</span>
+                        <span class="tag tag-green">📊 主材+班组模式</span>
+                        <span class="tag tag-blue">💰 个税优化</span>
+                        <span class="tag tag-red">🛡️ 资金安全</span>
+                        <span class="tag tag-gold">🎓 顶级专家团</span>
+                    </div>
+                    <p style="margin-top:12px;"><strong>独创"三斧子半"竞争力：</strong>政府背书合规平台 + 主材施工班组查账征收（成本1%左右）+ 个税多种合规处理方式 + 预缴税款奖返共享。建安企业综合节税幅度约<strong>3%</strong>，房地产项目利润可实现<strong>逆势增长20%-50%</strong>。</p>
+                    <div class="info-box warn">
+                        <strong>🔒 安全可靠</strong>
+                        资金采用共管账户体系，政府背书，白名单司法保护。杜绝虚开，平台不允许任何形式的虚开发票行为。
+                    </div>
+                </div>
+            </div>
+
+            <!-- 平台合伙人（重点突出） -->
+            <div class="partner-highlight" id="partner-section">
+                <h3>🤝 数字工地平台合伙人通道</h3>
+                <p class="partner-subtitle">面向全国招募区域合伙人，共享建筑业数字化蓝海红利</p>
+                <div class="price">¥5,000 <span>/年</span></div>
+                <div class="gift-list">
+                    <p>✅ <strong>赠送一套数字工地系统</strong>（视频监控+劳务实名制+环境监测）</p>
+                    <p>✅ <strong>赠送一套数字财税系统</strong>（业财法税融合 · 证据链自动生成）</p>
+                    <p>✅ <strong>赠送一套房地产项目大建安财税合规落地解决方案</strong></p>
+                    <p>✅ <strong>片区总部服务</strong>（享受地方财政奖扶政策对接）</p>
+                    <p>✅ <strong>全国50+分支机构支持</strong>（覆盖主要省会城市）</p>
+                </div>
+                <button class="btn-partner" onclick="openPartnerModal()">🚀 立即加入合伙人 · ¥5,000/年</button>
+                <p style="font-size:0.8rem;color:#888;margin-top:10px;position:relative;z-index:1;">支付后截图联系客服开通合伙人权益 | 客服微信：孔小姐 18688273268</p>
+            </div>
+
+            <!-- 工程尽调 -->
+            <div class="card" id="due-diligence">
+                <div class="card-header"><div class="icon-circle icon-blue">🔎</div><h3>十、工程尽调表 — 项目财税风险全面排查</h3></div>
+                <div class="card-body">
+                    <p><strong>工程尽调核心要素：</strong>对建筑工程项目进行全面的财税尽职调查，识别潜在风险，确保项目合规运营。</p>
+                    <div class="table-wrap">
+                        <table>
+                            <thead><tr><th>尽调维度</th><th>检查要点</th><th>风险等级</th></tr></thead>
+                            <tbody>
+                                <tr><td><strong>合同管理</strong></td><td>合同签署主体是否合规、合同条款是否与税法一致</td><td><span class="tag tag-red">高</span></td></tr>
+                                <tr><td><strong>发票管理</strong></td><td>发票流与合同流、资金流是否一致</td><td><span class="tag tag-red">高</span></td></tr>
+                                <tr><td><strong>资金流水</strong></td><td>是否存在公转私、私转公异常交易</td><td><span class="tag tag-red">高</span></td></tr>
+                                <tr><td><strong>成本结转</strong></td><td>成本归集是否准确、有无虚列成本</td><td><span class="tag tag-orange">中</span></td></tr>
+                                <tr><td><strong>税务申报</strong></td><td>增值税预缴、企业所得税预缴是否合规</td><td><span class="tag tag-red">高</span></td></tr>
+                                <tr><td><strong>社保与个税</strong></td><td>农民工个税申报、社保缴纳是否到位</td><td><span class="tag tag-orange">中</span></td></tr>
+                                <tr><td><strong>挂靠与分包</strong></td><td>挂靠行为是否合法、分包链条是否清晰</td><td><span class="tag tag-red">高</span></td></tr>
+                                <tr><td><strong>竣工验收</strong></td><td>竣工结算文件是否完备、审计结论是否合规</td><td><span class="tag tag-orange">中</span></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="info-box info">
+                        <strong>📋 完整工程尽调清单（含50+检查项）</strong> 付费99元即可获取完整版工程尽调表，含详细检查清单、风险评级标准及整改建议模板。
+                    </div>
+                    <div class="cta-row" style="margin-top:16px;">
+                        <button class="cta-btn primary" onclick="openPaymentModal('工程尽调完整清单')">📥 获取完整工程尽调表 · ¥99</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 联系我们 -->
+            <div class="card" id="contact-section">
+                <div class="card-header"><div class="icon-circle icon-green">📞</div><h3>十一、联系我们 & 获取方案</h3></div>
+                <div class="card-body">
+                    <p><strong>📱 客服微信：</strong>孔小姐 <strong>18688273268</strong></p>
+                    <p><strong>🏢 南昌总部：</strong>红谷滩区浦发大厦8楼</p>
+                    <p><strong>🌐 分支机构：</strong>全国超50家，覆盖主要省会城市</p>
+                    <p>添加客服微信，获取建筑财税筹划方案或土增税清算优化方案。方案费用：<strong>99元/份</strong>。合伙人年费：<strong>¥5,000/年</strong>。</p>
+                    <div class="info-box tip">
+                        <strong>💡 服务内容</strong>
+                        · 建筑企业财税合规筹划方案（含大建安EPC模式定制）<br>
+                        · 房地产土增税清算优化方案（含分摊策略与申报指导）<br>
+                        · 工程尽调完整清单（50+检查项）<br>
+                        · 金税四期风控体检与整改建议<br>
+                        · 数字工地平台合伙人加盟（赠送全套系统与方案）
+                    </div>
+                    <div class="cta-row" style="margin-top:16px;">
+                        <button class="cta-btn primary" onclick="openPaymentModal('建筑企业财税筹划方案')">🏗️ 建筑财税方案 · ¥99</button>
+                        <button class="cta-btn gold" onclick="openPaymentModal('土增税清算优化方案')">🏠 土增税方案 · ¥99</button>
+                        <button class="cta-btn partner-btn" onclick="openPartnerModal()">🤝 加入合伙人 · ¥5,000/年</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <aside class="sidebar">
+            <div class="sidebar-card">
+                <h4>🔍 快速搜索</h4>
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="搜索关键词...">
+                    <button onclick="searchContent()">搜索</button>
+                </div>
+                <div id="searchResult" style="font-size:0.82rem;color:var(--text-light);margin-top:8px;"></div>
+            </div>
+
+            <div class="sidebar-card">
+                <h4>📌 快速导航</h4>
+                <ul>
+                    <li><a href="#golden-tax">金税四期与大数据征管</a></li>
+                    <li><a href="#platform-intro">宇洪大建安平台介绍</a></li>
+                    <li><a href="#contract">合同控税三大原理</a></li>
+                    <li><a href="#dajianan">大建安EPC 8大模式</a></li>
+                    <li><a href="#core-solution">核心解决方案</a></li>
+                    <li><a href="#land-vat">土增税清算时点与扣除</a></li>
+                    <li><a href="#vat-solution">土增税方案实操案例</a></li>
+                    <li><a href="#partner-section">🤝 平台合伙人（热招）</a></li>
+                    <li><a href="#due-diligence">工程尽调表</a></li>
+                    <li><a href="#contact-section">联系我们</a></li>
+                </ul>
+            </div>
+
+            <div class="sidebar-card">
+                <h4>⚡ 关键税率速查</h4>
+                <ul>
+                    <li>建筑服务（一般计税）：<strong>9%</strong></li>
+                    <li>建筑服务（简易计税）：<strong>3%</strong></li>
+                    <li>设计服务：<strong>6%</strong></li>
+                    <li>货物销售：<strong>13%</strong></li>
+                    <li>不动产租赁：<strong>9%</strong></li>
+                    <li>有形动产租赁：<strong>13%</strong></li>
+                    <li>房产税（从租）：<strong>12%</strong></li>
+                    <li>股息红利个税：<strong>20%</strong></li>
+                </ul>
+            </div>
+
+            <div class="sidebar-card">
+                <h4>🎯 专家团队</h4>
+                <ul>
+                    <li>贾绍华（原扬州税院院长）</li>
+                    <li>蔡昌教授（中央财经大学）</li>
+                    <li>刘兵律师（税法博士）</li>
+                </ul>
+            </div>
+
+            <div class="sidebar-card">
+                <h4>💡 八大承包模式</h4>
+                <p style="font-size:0.82rem;color:#5c4a0f;line-height:1.8;">
+                    ① 大建安EPC+托管+垫资<br>② 施工总承包<br>③ 联合体承包<br>④ 组合方式<br>⑤ 工程承揽<br>⑥ 专业分包<br>⑦ 劳务分包<br>⑧ 专业施工班组
+                </p>
+            </div>
+
+            <div class="sidebar-card">
+                <h4>🔗 核心政策依据</h4>
+                <ul>
+                    <li><a href="#">财税〔2016〕36号（营改增）</a></li>
+                    <li><a href="#">国税发〔2009〕31号（房地产所得税）</a></li>
+                    <li><a href="#">国税发〔2006〕187号（土增税清算）</a></li>
+                    <li><a href="#">国家税务总局公告2016年第17号</a></li>
+                    <li><a href="#">财税〔2017〕58号（建筑服务）</a></li>
+                    <li><a href="#">法释〔2024〕4号（涉税犯罪司法解释）</a></li>
+                </ul>
+            </div>
+
+            <div class="sidebar-card" style="background:linear-gradient(135deg,#fdf8f0,#fef9e7);border:2px solid var(--accent);">
+                <h4 style="border-bottom-color:var(--accent);">🎯 实战金句</h4>
+                <p style="font-size:0.87rem;color:#5c4a0f;line-height:1.7;">
+                    <strong>"合同决定业务流程，业务流程决定税收。"</strong><br>
+                    控制税负的源头在于<strong>合同签订环节</strong>。<br><br>
+                    <strong>"四流一致是底线，证据链是保障。"</strong><br>
+                    <strong>"金税四期为纳税人画像，形成税收信用全方位扫描。"</strong>
+                </p>
+            </div>
+
+            <div class="sidebar-card">
+                <h4>📞 联系方式 & 付费入口</h4>
+                <a href="#" class="link-card" onclick="openPaymentModal('建筑企业财税筹划方案')">
+                    <div class="link-icon" style="background:#e8f2fa;">🏗️</div>
+                    <div class="link-info"><h5>建筑财税方案 · ¥99</h5><span>大建安EPC模式定制</span></div>
+                </a>
+                <a href="#" class="link-card" onclick="openPaymentModal('土增税清算优化方案')">
+                    <div class="link-icon" style="background:#edf7f0;">🏠</div>
+                    <div class="link-info"><h5>土增税方案 · ¥99</h5><span>合规降低土增税负</span></div>
+                </a>
+                <a href="#" class="link-card partner-link" onclick="openPartnerModal()">
+                    <div class="link-icon" style="background:#fef5f5;">🤝</div>
+                    <div class="link-info"><h5>平台合伙人 · ¥5,000/年</h5><span>赠送全套系统与方案</span></div>
+                </a>
+                <div class="link-card">
+                    <div class="link-icon" style="background:#fef5f5;">📱</div>
+                    <div class="link-info"><h5>客服微信</h5><span>孔小姐 18688273268</span></div>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- 99元方案支付Modal -->
+    <div class="modal-overlay" id="paymentModal">
+        <div class="modal-dialog">
+            <button class="close-btn" onclick="closePaymentModal()">✕</button>
+            <h3 id="modalTitle">获取方案</h3>
+            <p style="color:#666;margin-bottom:4px;">请使用微信扫描下方收款码支付</p>
+            <div class="price">¥99.00</div>
+            <div class="qr-container">
+                <img src="微信图片_20260509165107_1_123.jpg" alt="微信收款码" class="qr-image" onerror="this.style.display='none';this.parentNode.querySelector('.qr-fallback').style.display='flex';">
+                <div class="qr-fallback">
+                    <span style="font-size:40px;">💚</span>
+                    <span>微信支付</span>
+                    <span style="font-size:0.7rem;">收款码图片</span>
+                </div>
+                <div class="qr-caption">
+                    <span class="wechat-icon">💚</span> 推荐使用微信支付
+                </div>
+            </div>
+            <p style="font-weight:600;color:#333;margin-top:8px;">支付完成后请截图联系客服获取方案</p>
+            <p class="pay-note">客服微信：孔小姐 18688273268<br>添加好友请备注：方案获取</p>
+        </div>
+    </div>
+
+    <!-- 5000元合伙人Modal -->
+    <div class="modal-overlay" id="partnerModal">
+        <div class="modal-dialog">
+            <button class="close-btn" onclick="closePartnerModal()">✕</button>
+            <h3>🤝 数字工地平台合伙人申请</h3>
+            <p style="color:#666;margin-bottom:4px;">年费制 · 赠送全套系统与方案服务</p>
+            <div class="price">¥5,000 <span style="font-size:1rem;color:#666;font-weight:400;">/年</span></div>
+            <div class="partner-benefits">
+                <p>✅ 赠送一套<strong>数字工地系统</strong></p>
+                <p>✅ 赠送一套<strong>数字财税系统</strong></p>
+                <p>✅ 赠送<strong>房地产项目大建安财税合规落地解决方案</strong></p>
+                <p>✅ <strong>片区总部服务</strong>+财政奖扶政策对接</p>
+            </div>
+            <div class="qr-container">
+                <img src="微信图片_20260509165107_1_123.jpg" alt="微信收款码" class="qr-image" onerror="this.style.display='none';this.parentNode.querySelector('.qr-fallback').style.display='flex';">
+                <div class="qr-fallback">
+                    <span style="font-size:40px;">💚</span>
+                    <span>微信支付</span>
+                    <span style="font-size:0.7rem;">收款码图片</span>
+                </div>
+                <div class="qr-caption">
+                    <span class="wechat-icon">💚</span> 推荐使用微信支付
+                </div>
+            </div>
+            <p style="font-weight:600;color:#333;margin-top:8px;">支付后截图联系客服开通合伙人权益</p>
+            <p class="pay-note">客服微信：孔小姐 18688273268<br>添加好友请备注：合伙人申请</p>
+        </div>
+    </div>
+
+    <div class="contact-float">
+        <button class="float-btn partner-float" onclick="openPartnerModal()" title="加入平台合伙人">🤝</button>
+        <span class="contact-tooltip">¥5,000/年 合伙人</span>
+        <button class="float-btn wechat" onclick="openPaymentModal('建筑企业财税筹划方案')" title="微信支付获取方案">💳</button>
+        <span class="contact-tooltip">99元获取方案</span>
+        <button class="float-btn phone" onclick="document.getElementById('contact-section').scrollIntoView({behavior:'smooth'})" title="联系客服">📞</button>
+        <span class="contact-tooltip">联系客服</span>
+    </div>
+
+    <footer class="footer">
+        <p>📐 <strong>建筑与房地产财税服务平台 · 宇洪大建安数字平台</strong> —— 业财法税融合 · 金税四期风控 · 大建安EPC筹划 · 涉税合规一站式服务</p>
+        <div class="footer-links">
+            <a href="#golden-tax">金税四期</a>
+            <a href="#platform-intro">平台介绍</a>
+            <a href="#contract">合同控税</a>
+            <a href="#dajianan">大建安EPC</a>
+            <a href="#land-vat">土增税清算</a>
+            <a href="#vat-solution">土增税方案</a>
+            <a href="#partner-section">平台合伙人</a>
+            <a href="#due-diligence">工程尽调</a>
+            <a href="#contact-section">联系我们</a>
+        </div>
+        <p style="margin-top:10px;">© 2024 版权所有 · 客服微信：孔小姐 18688273268 | 南昌总部：红谷滩区浦发大厦8楼</p>
+    </footer>
+
+    <script>
+        // Accordion
+        document.querySelectorAll('.accordion-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const panel = this.nextElementSibling;
+                const isOpen = this.classList.contains('open');
+                document.querySelectorAll('.accordion-btn').forEach(b => { b.classList.remove('open');
+                    b.nextElementSibling.style.maxHeight = null; });
+                if (!isOpen) {
+                    this.classList.add('open');
+                    panel.style.maxHeight = panel.scrollHeight + 'px';
+                }
+            });
+        });
+        const firstAcc = document.querySelector('.accordion-btn');
+        if (firstAcc) {
+            firstAcc.classList.add('open');
+            firstAcc.nextElementSibling.style.maxHeight = firstAcc.nextElementSibling.scrollHeight + 'px';
+        }
+
+        // Smooth scroll
+        document.querySelectorAll('.header-nav a, .footer-links a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href && href.startsWith('#')) {
+                    e.preventDefault();
+                    const target = document.getElementById(href.substring(1));
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        document.querySelectorAll('.header-nav a').forEach(l => l.classList.remove(
+                            'active'));
+                        this.classList.add('active');
+                    }
+                }
+            });
+        });
+
+        // Scroll spy
+        const allSectionIds = ['overview', 'golden-tax', 'platform-intro', 'contract', 'dajianan', 'core-solution',
+            'land-vat', 'vat-solution', 'cases-pingxiang', 'why-choose', 'partner-section', 'due-diligence',
+            'contact-section'
+        ];
+        window.addEventListener('scroll', () => {
+            let current = 'overview';
+            allSectionIds.forEach(id => {
+                const el = document.getElementById(id);
+                if (el && el.getBoundingClientRect().top < 200) current = id;
+            });
+            document.querySelectorAll('.header-nav a').forEach(l => {
+                l.classList.remove('active');
+                if (l.getAttribute('href') === '#' + current) l.classList.add('active');
+            });
+        });
+
+        // Payment Modal (99元方案)
+        function openPaymentModal(schemeName) {
+            document.getElementById('modalTitle').textContent = schemeName;
+            document.getElementById('paymentModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closePaymentModal() {
+            document.getElementById('paymentModal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+        document.getElementById('paymentModal').addEventListener('click', function(e) {
+            if (e.target === this) closePaymentModal();
+        });
+
+        // Partner Modal (5000元合伙人)
+        function openPartnerModal() {
+            document.getElementById('partnerModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closePartnerModal() {
+            document.getElementById('partnerModal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+        document.getElementById('partnerModal').addEventListener('click', function(e) {
+            if (e.target === this) closePartnerModal();
+        });
+
+        // Search
+        function searchContent() {
+            const query = document.getElementById('searchInput').value.trim().toLowerCase();
+            const resultDiv = document.getElementById('searchResult');
+            if (!query) { resultDiv.textContent = '请输入搜索关键词'; return; }
+            const cards = document.querySelectorAll('.content-area .card, .content-area .partner-highlight');
+            let found = [];
+            cards.forEach((card, idx) => {
+                const text = card.textContent.toLowerCase();
+                if (text.includes(query)) found.push({ idx, title: card.querySelector('h3')?.textContent ||
+                        '平台合伙人' });
+            });
+            if (found.length > 0) {
+                resultDiv.innerHTML = '找到 <strong>' + found.length + '</strong> 个相关模块：<br>' + found.map(f =>
+                    '· ' + f.title).join('<br>');
+                if (found[0]) {
+                    cards[found[0].idx].scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    cards[found[0].idx].style.boxShadow = '0 0 0 3px #d4a843';
+                    setTimeout(() => { cards[found[0].idx].style.boxShadow = ''; }, 2000);
+                }
+            } else {
+                resultDiv.textContent = '未找到匹配内容，请尝试其他关键词';
+            }
+        }
+        document.getElementById('searchInput').addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') searchContent();
+        });
+    </script>
+</body>
+</html>
